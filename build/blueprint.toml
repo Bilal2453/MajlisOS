@@ -1,0 +1,10 @@
+name = "majlisos"
+description = "MajlisOS: a personal preloaded HTPC image"
+version = "0.0.1"
+
+[[customizations.group]]
+name = "nopasswdlogin"
+
+[[customizations.user]]
+name = "tv"
+groups = ["wheel", "nopasswdlogin"]
