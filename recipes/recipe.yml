@@ -7,15 +7,25 @@ base-image: quay.io/fedora/fedora-bootc
 image-version: 44
 
 modules:
+  - type: kargs
+    kargs:
+      - rhgb
+      - quiet
+
   - type: files
     files:
       - source: system
         destination: /
 
+  - type: script
+    scripts:
+      - setup-users.sh
+
   # Install the base packages as grouped by Fedora
   - type: dnf
     repos:
       nonfree: rpmfusion
+
     group-install:
       packages:
         - core
@@ -25,7 +35,6 @@ modules:
         - networkmanager-submodules
         - multimedia
       exclude:
-        - zram-generator-defaults # Disable zram
         - PackageKit-gstreamer-plugin # PackageKit is useless for bootc systems
       install-weak-deps: false
 
@@ -116,6 +125,10 @@ modules:
     system:
       enabled:
         - plasmalogin
+        - systemd-userdbd
+        - init-waydroid
+      disabled:
+        - bootc-fetch-apply-updates.timer
 
   - type: fonts
     fonts:
