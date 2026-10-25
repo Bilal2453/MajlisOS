@@ -1,6 +1,6 @@
 # MajlisOS
 
-_**MajlisOS**_ (_Arabic:_ مَجْلِس, _IPA:_ [ˈmæd͡ʒ.lɪs] — a traditional Arabic living room dedicated for socializing, hosting guests, and relaxing) is my personal [bootc](https://docs.fedoraproject.org/en-US/bootc/) operating system made for my Home Theatre PC to smartify a dumb TV, or replace the OS of a smart TV with a Linux-based experience that's TV-friendly.
+_**MajlisOS**_ (_Arabic:_ مَجْلِس, _IPA:_ [ˈmæd͡ʒ.lɪs] — a traditional Arabic living room dedicated for socializing, hosting guests, and relaxing) is a custom [bootc](https://docs.fedoraproject.org/en-US/bootc/) operating system dedicated for Home Theatre PC. Designed to smartify a dumb TV, or replace the standard TV OS with a TV-friendly Linux environment.
 
 ## OS Environment
 
@@ -8,8 +8,10 @@ _**MajlisOS**_ (_Arabic:_ مَجْلِس, _IPA:_ [ˈmæd͡ʒ.lɪs] — a traditi
 
 Proprietary codecs are pre-installed, as well as a wide variety of firmwares, but I explicitly do not include the proprietary Nvidia drivers because I don't need them, and because it will complicate the boot process.
 
+### Included Applications
+
 A set of apps are also pre-baked:
-  - Steam — native
+  - Steam — native (Big picture mode)
   - VacuumTube — flatpak (Flathub)
   - AntiMicrox — flatpak (Flathub)
   - Lutris — flatpak (Flathub)
@@ -32,49 +34,90 @@ I am using [BlueBuild](https://blue-build.org/) recipes to declaratively define 
 ```
 5. Or alternatively, make sure bluebuild is in `/root/.local/bin/` and execute `sudo ./build/build.sh`, which will also automatically host a local registry for quick testing.
 
-By default, the blueprint will generate a default `tv` user with the password `tv`, auto login should be enabled though.
+By default, the blueprint will generate a default `tv` user with the password `tv` with auto login enabled.
 
 ### Making an image
 
-After the you have the build, you can build a qcow2 image to be used in virtual machines or to be directly flashed into a disk, or alternatively an ISO image with Anaconda GUI installer (not recommended).
+After the build has been completed there are multiple ways to run it, you can create a qcow2 image for testing it in a virtual machine, or use the `bootc install` command to install it into a disk. Additionally you may also create a raw image and flash it directly onto a disk or create an Anaconda installer, from my experience those two options don't tend to work well, but your milage may vary.
 
-Note that by default I am using ext4 due to the hardware I am using (an HDD), you might want to use `btrfs` instead though.
+The following section is going to use `ext4` for simplicity, you may as well use `btrfs` but if you do so you might want to make sure the Waydroid data directory has the attribute `chattr +C` before you initialize Waydroid. This ensures that Copy on Write is turned off for Waydroid to prevent small writes from clogging your disk up.
 
 #### qcow2
 
-If you have `bluebuild` in the right path for `buid.sh`, you can skip the previous steps and directly use `./build/build-qcow2.sh`. Otherwise:
+This should be used for QEMU virtual machines, useful for quick testing:
 
-1. Simply execute the following command after the build:
+Execute this in the project tree:
 ```bash
-  $ sudo image-builder build \
-  --with-metrics \
-  --blueprint ./build/blueprint.toml \
-  --output-dir ./build/output \
-  --bootc-ref localhost/majlisos:latest_linux_amd64 \
-  --bootc-default-fs ext4 \
-  qcow2
-```
-2. To flash it to a disk, first convert it into a raw image:
-```bash
-  qemu-img convert -O raw ./build/output/*.qcow2 ./build/output/majlisos.raw
-```
-3. Use `dd` to overwrite the disk manually with the image (make sure to replace `/dev/sdX` with your target, see `lsblk`):
-```bash
-sudo dd if=./build/output/majlisos.raw of=/dev/sdX bs=4M status=progress conv=fsync
+$ sudo image-builder build \
+--with-metrics \
+--blueprint ./build/blueprint.toml \
+--output-dir ./build/output \
+--bootc-ref localhost/majlisos:latest \
+--bootc-default-fs ext4 \
+qcow2
 ```
 
-Alternatively, you can combine the conversion and flashing into one step (which skips writing the raw image locally):
+After this is done, `bootc-majlis_os-44-qcow2-x86_64.qcow2` should be in `builder/output` ready to be used by qemu/virt manager/etc.
+
+For example, this qemu command uses native virtualization with 4GiB of memory and graphics acceleration booting with a UEFI, the host network interface is available as `10.0.2.2`:
 ```bash
-qemu-img convert -O raw ./build/output/*.qcow2 - | sudo dd of=/dev/sdX bs=4M status=progress conv=fsync
+$ sudo qemu-system-x86_64 \
+-enable-kvm \
+-cpu host \
+-m 4096 \
+-smp $(nproc) \
+-drive file=./build/output/bootc-majlis_os-44-qcow2-x86_64.qcow2,format=qcow2,if=virtio \
+-drive if=pflash,format=raw,readonly=on,file=/usr/share/edk2/ovmf/OVMF_CODE.fd \
+-netdev user,id=net0 \
+-device virtio-net-pci,netdev=net0 \
+-device virtio-vga-gl \
+-display sdl,gl=on
 ```
+
+Later on you don't have to rebuild this qcow2 image, instead you can simply execute bootc to upgrade it (if enough space is available):
+```bash
+# First upgrade, you might have to use switch first
+$ sudo bootc switch 10.0.2.2:5000/majlisos:latest
+# Later on, upgrade should work
+$ sudo bootc upgrade
+```
+(assumes a registry is running on port 5000)
+
+#### bootc install (recommended deployment)
+
+If you are planning to install MajlisOS to a real disk, you should preferably use this approach to ensure that
+A. the disk partitions are sized properly.
+B. SELinux labels are created correctly.
+C. Btrfs volumes aren't corrupted.
+
+
+1. Ensure the drive you want to flash to is unmounted and ready, replace `sdX` with the real name:
+```bash
+$ lsblk
+$ sudo umount /dev/sdX
+```
+
+2. Create a local registry and push the image
+```bash
+sudo podman run -d -p 5000:5000 --name local-registry registry:2 &> /dev/null
+sudo podman tag localhost/majlisos:latest_linux_amd64 localhost:5000/majlisos:latest_linux_amd64
+sudo podman push --tls-verify=false localhost:5000/majlisos:latest_linux_amd64
+```
+
+3. Start the installation, this will wipe the disk (you can pick btrfs if you need):
+```bash
+sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source-imgref docker://localhost:5000/majlisos:latest /dev/sdX
+```
+(make sure you use `sudo` with all of the podman/bootc commands, this ensures it's reading from the same containers storage)
 
 ## To-do
 
-- [ ] — Move user-specific configuration into a dynamic service.
-  - [ ] — Generate `autologin.conf` on first login.
-- [ ] — Add and configure `zswap` instead of the default disabled zram Fedora generator.
-- [ ] — Steamio services (probably in Android)
-- [ ] — Give up default user/password for something else?
+- [x] — ~~Move user-specific configuration into a dynamic service~~. (used systemd userdb)
+  - [x] — ~~Generate `autologin.conf` on first login~~.
+- [ ] — Replace `zram` with `zswap`?
+- [ ] — Stremio services (probably in Android).
+- [ ] — Replace setup-users.sh with a bluebuild module
+- [ ] — Don't set default user/password in favor of `plasma-setup`?
 
 ## AI Usage
 

@@ -1,0 +1,36 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+# A failed attempt at making the generic-iso installer work
+# see https://github.com/osbuild/image-builder/blob/main/doc/20-advanced/20-bootc/10-isos.md#generic
+
+name: majlisos-iso
+description: MajlisOS Installer ISO image variant
+
+base-image: http://localhost:5000/majlisos
+image-version: latest
+
+modules:
+  - type: dnf
+    install:
+      packages:
+        - grub2-efi-x64-cdboot
+        - dracut-live
+        - implantisomd5
+        - xorrisofs
+        - squashfs-tools
+
+  - type: containerfile
+    snippets:
+      # Add the dmsquash-live dracut configuration
+      - RUN mkdir -p /boot/efi && cp -ra /usr/lib/efi/*/*/EFI /boot/efi
+      - RUN cat <<EOF > /usr/lib/dracut/dracut.conf.d/40-iso.conf
+        compress="xz"
+        add_dracutmodules+=" qemu qemu-net livenet dmsquash-live "
+        early_microcode="no"
+        EOF
+
+      # Rebuild the initrd to include the live modules
+      - RUN set -xe; kver=$(ls /usr/lib/modules); env DRACUT_NO_XATTR=1 dracut -vf /usr/lib/modules/$kver/initramfs.img "$kver"
+
+      # Mask services that shouldn't run on a live medium
+      - RUN systemctl mask bootloader-update.service
