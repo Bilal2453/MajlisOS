@@ -1,10 +1,19 @@
 name = "majlisos"
-description = "MajlisOS: a personal preloaded HTPC image"
-version = "0.0.1"
+description = "MajlisOS: A personal Fedora-based HTPC setup."
+version = "0.0.2"
 
-[[customizations.group]]
-name = "nopasswdlogin"
+[customizations]
+hostname = "majlisos"
 
-[[customizations.user]]
-name = "tv"
-groups = ["wheel", "nopasswdlogin"]
+[customizations.installer]
+unattended = false
+sudo-nopasswd = ["tv", "%wheel"]
+
+# Disabling these in favor of systemd userdb
+# [[customizations.group]]
+# name = "nopasswdlogin"
+
+# [[customizations.user]]
+# name = "tv"
+# password = "tv"
+# groups = ["wheel", "nopasswdlogin"]
