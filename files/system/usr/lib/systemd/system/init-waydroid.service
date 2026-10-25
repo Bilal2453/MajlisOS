@@ -1,0 +1,14 @@
+[Unit]
+Description=Initializes Waydroid for Android TV on the first boot.
+ConditionFirstBoot=yes
+
+After=local-fs.target systemd-modules-load.service
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/bin/waydroid init -f -i /etc/waydroid-extra/images
+
+[Install]
+WantedBy=multi-user.target
