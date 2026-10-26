@@ -19,7 +19,7 @@ modules:
 
   - type: script
     scripts:
-      - setup-users.sh
+      - setup-locale.sh
 
   # Install the base packages as grouped by Fedora
   - type: dnf

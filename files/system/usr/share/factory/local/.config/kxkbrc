@@ -1,0 +1,10 @@
+[Layout]
+LayoutList=us,ara
+Use=true
+VariantList=,
+DisplayNames=,
+LayoutLoopCount=-1
+Options=grp:win_space_toggle
+
+[Shortcut]
+SwitchToNextGroup=
