@@ -126,7 +126,7 @@ modules:
       enabled:
         - plasmalogin
         - systemd-userdbd
-        - init-waydroid
+        - waydroid-init
       disabled:
         - bootc-fetch-apply-updates.timer
 
