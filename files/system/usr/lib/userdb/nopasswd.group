@@ -1,9 +1,0 @@
-{
-  "groupName": "nopasswd",
-  "gid": 900,
-  "disposition": "system",
-  "description": "Users allowed to log in without a password",
-  "members": [
-    "tv"
-  ]
-}
