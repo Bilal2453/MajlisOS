@@ -2,12 +2,12 @@ name = "majlisos"
 description = "MajlisOS: A personal Fedora-based HTPC setup."
 version = "0.0.2"
 
-[customizations]
-hostname = "majlisos"
+# [customizations]
+# hostname = "majlisos"
 
-[customizations.installer]
-unattended = false
-sudo-nopasswd = ["tv", "%wheel"]
+# [customizations.installer]
+# unattended = false
+# sudo-nopasswd = ["tv", "%wheel"]
 
 # Disabling these in favor of systemd userdb
 # [[customizations.group]]
