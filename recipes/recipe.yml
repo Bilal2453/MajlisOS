@@ -146,5 +146,7 @@ modules:
       ID_LIKE: fedora
       NAME: MajlisOS
       PRETTY_NAME: MajlisOS 44
+      DEFAULT_HOSTNAME: majlisos
+      HOME_URL: https://github.com/bilal2453/majlisos
 
   - type: signing
