@@ -8,7 +8,8 @@ Before=display-manager.service
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-ExecStart=/usr/bin/waydroid init -f -i /etc/waydroid-extra/images
+ExecStart=/usr/bin/waydroid init -f -i /usr/share/waydroid-extra/images
 
 [Install]
 WantedBy=multi-user.target
+

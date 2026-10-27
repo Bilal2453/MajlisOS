@@ -26,7 +26,7 @@ I am using [BlueBuild](https://blue-build.org/) recipes to declaratively define 
 
 1. Install Bluebuild CLI tool (or the OCI image, see [docs](https://github.com/blue-build/cli#installation))
 2. Clone the project: `git clone https://github.com/bilal2453/majlisos`.
-3. (Optional) Download the [Waydroid Android TV](https://github.com/WayDroid-ATV/waydroid-androidtv-builds/releases/latest) images and add them to `files/system/etc/waydroid-extra/images`.
+3. (Optional) Download the [Waydroid Android TV](https://github.com/WayDroid-ATV/waydroid-androidtv-builds/releases/latest) images and add them to `files/system/usr/share/waydroid-extra/images`, Waydroid will initialize with this directory nonetheless.
 4. Start build process inside the tree:
 ```bash
   # if you are using Podman/Docker, simply use the same arguments after the run command
