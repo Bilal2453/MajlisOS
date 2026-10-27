@@ -1,6 +1,8 @@
 # MajlisOS
 
-_**MajlisOS**_ (_Arabic:_ مَجْلِس, _IPA:_ [ˈmæd͡ʒ.lɪs] — a traditional Arabic living room dedicated for socializing, hosting guests, and relaxing) is a custom [bootc](https://docs.fedoraproject.org/en-US/bootc/) operating system dedicated for Home Theatre PC. Designed to smartify a dumb TV, or replace the standard TV OS with a TV-friendly Linux environment.
+_**MajlisOS**_ (_Arabic:_ مَجْلِس, _IPA:_ [ˈmæd͡ʒ.lɪs] — a traditional Arabic living room dedicated for socializing, hosting guests, and relaxing) is a custom [bootc](https://docs.fedoraproject.org/en-US/bootc/) operating system based on Fedora dedicated for Home Theatre PC. Designed to smartify a dumb TV, or replace the standard TV OS with a TV-friendly Linux environment.
+
+This is not really a standalone distribution, rather it's more of a preconfigured [fedora-bootc](https://quay.io/repository/fedora/fedora-bootc) image with some packages preinstalled.
 
 ## OS Environment
 
@@ -118,6 +120,10 @@ sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source
 - [ ] — Stremio services (probably in Android).
 - [ ] — Replace setup-users.sh with a bluebuild module
 - [ ] — Don't set default user/password in favor of `plasma-setup`?
+
+## Locales
+
+This image is preconfigured to use Arabic UI and keyboard layout, tailoring it to my needs. If you need to change that feel free to fork the image and include your own locale in `/usr/lib/factory/home/.config`, this is then mounted by tmpfiles.d on boot.
 
 ## AI Usage
 
