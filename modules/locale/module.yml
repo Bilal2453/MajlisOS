@@ -1,0 +1,9 @@
+name: locale
+shortdesc: Set the system locale and timezone
+example: |
+  modules:
+    - type: locale
+      timezone: Asia/Damascus
+      locale:
+        lang: en_US.UTF-8
+        lc_numeric: en_UK.UTF-8

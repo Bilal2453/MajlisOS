@@ -17,9 +17,13 @@ modules:
       - source: system
         destination: /
 
-  - type: script
-    scripts:
-      - setup-locale.sh
+  - type: locale
+    source: local
+    timezone: Asia/Riyadh
+    locale:
+      lang: en_US.UTF-8
+
+  # TODO: currently no password is set due to how we create users
 
   # Install the base packages as grouped by Fedora
   - type: dnf
