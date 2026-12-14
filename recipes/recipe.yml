@@ -131,6 +131,8 @@ modules:
         - plasmalogin
         - systemd-userdbd
         - waydroid-init
+        - sshd
+        - sshd-persistent-hostkey
       disabled:
         - bootc-fetch-apply-updates.timer
 

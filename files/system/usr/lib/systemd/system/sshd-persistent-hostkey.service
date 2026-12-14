@@ -1,0 +1,20 @@
+# Generated with Gemini Neon 4
+
+[Unit]
+Description=Generate persistent SSH ed25519 host key in /var/lib/ssh
+ConditionPathExists=!/var/lib/ssh/ssh_host_ed25519_key
+
+After=local-fs.target
+Before=sshd.service sshd.socket
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+UMask=0077
+ExecStartPre=/usr/bin/mkdir -p -m 0700 /var/lib/ssh
+ExecStart=/usr/bin/ssh-keygen -q -t ed25519 -N "" -f /var/lib/ssh/ssh_host_ed25519_key
+ExecStartPost=/usr/bin/chmod 0644 /var/lib/ssh/ssh_host_ed25519_key.pub
+ExecStartPost=-/usr/bin/chcon -t sshd_key_t /var/lib/ssh/ssh_host_ed25519_key /var/lib/ssh/ssh_host_ed25519_key.pub
+
+[Install]
+WantedBy=multi-user.target
