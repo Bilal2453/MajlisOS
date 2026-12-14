@@ -156,3 +156,10 @@ modules:
       HOME_URL: https://github.com/bilal2453/majlisos
 
   - type: signing
+
+  - type: script
+    snippets:
+      # set the proper permissions on sudoers configs
+      - chmod 0440 /etc/sudoers.d/*
+      # set a default password to the tv account
+      - systemd-sysusers && echo "tv:tv" | chpasswd
