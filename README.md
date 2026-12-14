@@ -123,7 +123,7 @@ sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source
 - [x] — Move user-specific configuration into a dynamic service.
   - [x] — Generate `autologin.conf` on first login.
 - [x] — Replace `zram` with `zswap`?
-- [ ] — Stremio services (probably in Android).
+- [x] — Stremio services (flathub).
 
 ## AI Usage
 

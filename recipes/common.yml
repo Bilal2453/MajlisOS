@@ -115,7 +115,9 @@ modules:
           - io.github.antimicrox.antimicrox
           - net.lutris.Lutris
           - com.usebottles.bottles
+          - net.davidotek.pupgui2
           - tv.kodi.Kodi
+          - com.stremio.Service
 
   - type: kargs
     kargs:
