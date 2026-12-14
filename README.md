@@ -14,12 +14,13 @@ Proprietary codecs are pre-installed, as well as a wide variety of firmwares, bu
 
 A set of apps are also pre-baked:
   - Steam — native (Big picture mode)
-  - VacuumTube — flatpak (Flathub)
   - AntiMicrox — flatpak (Flathub)
   - Lutris — flatpak (Flathub)
   - Bottles — flatpak (Flathub)
-  - ProtonUp-Qt flatpak (Flathub)
+  - ProtonUp-Qt — flatpak (Flathub)
+  - Moonlight — flatpak (Flathub)
   - Kodi — flatpak flatpak (Flathub)
+  - VacuumTube — flatpak (Flathub)
   - Stremio Services flatpak (Flathub)
 
 ## Recipes
