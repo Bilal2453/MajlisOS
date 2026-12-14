@@ -21,7 +21,8 @@ A set of apps are also pre-baked:
   - Moonlight — flatpak (Flathub)
   - Kodi — flatpak flatpak (Flathub)
   - VacuumTube — flatpak (Flathub)
-  - Stremio Services flatpak (Flathub)
+  - Stremio Services — flatpak (Flathub)
+  - Jellyfin Desktop — flatpak (Flathub)
 
 ## Recipes
 

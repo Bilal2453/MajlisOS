@@ -122,6 +122,7 @@ modules:
           - tv.kodi.Kodi
           - com.stremio.Service
           - com.moonlight_stream.Moonlight
+          - org.jellyfin.JellyfinDesktop
 
   - type: kargs
     kargs:
