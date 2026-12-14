@@ -30,17 +30,17 @@ model KeyboardLayoutEntry {
 
 model X11KeyboardConfig {
   layouts: KeyboardLayoutEntry[];
-  model: string;
-  options: string;
+  model?: string;
+  options?: string;
 }
 
 @jsonSchema("/modules/locale-v1.json")
 model LocaleModuleV1 {
   type: "locale" | "locale@v1" | "locale@latest";
 
-  timezone: string;
+  timezone?: string;
 
-  locale: LocaleConfig;
+  locale?: LocaleConfig;
 
-  x11_keyboard: X11KeyboardConfig;
+  x11_keyboard?: X11KeyboardConfig;
 }

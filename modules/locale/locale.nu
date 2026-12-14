@@ -123,6 +123,6 @@ def main [config: string]: nothing -> nothing {
     set_locale $config.locale
   }
   if ($config | get -o x11_keyboard) != null {
-    set_keyboard $config.x11_keyboard
+    set_x11_keyboard $config.x11_keyboard
   }
 }
