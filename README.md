@@ -18,7 +18,9 @@ A set of apps are also pre-baked:
   - AntiMicrox — flatpak (Flathub)
   - Lutris — flatpak (Flathub)
   - Bottles — flatpak (Flathub)
-  - Kodi — flatpak (Flathub)
+  - ProtonUp-Qt flatpak (Flathub)
+  - Kodi — flatpak flatpak (Flathub)
+  - Stremio Services flatpak (Flathub)
 
 ## Recipes
 
