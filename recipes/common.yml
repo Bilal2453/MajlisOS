@@ -51,6 +51,8 @@ modules:
         - plasma-nm
         - bluedevil
         - curl
+        - avahi
+        - nss-mdns
 
         # Media Stack
         - intel-media-driver
@@ -150,5 +152,6 @@ modules:
         - waydroid-init
         - sshd
         - sshd-persistent-hostkey
+        - avahi-daemon
       disabled:
         - bootc-fetch-apply-updates.timer
