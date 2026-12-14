@@ -17,6 +17,7 @@ modules:
         - multimedia
       exclude:
         - PackageKit-gstreamer-plugin # PackageKit is useless for bootc systems
+        - zram-generator-defaults # Disables the default Fedora zram
       install-weak-deps: false
 
     # Use full FFmpeg for wider codecs support
@@ -120,6 +121,17 @@ modules:
     kargs:
       - rhgb
       - quiet
+      # zswap config
+      - zswap.enabled=1
+      - zswap.compressor=lz4
+      - zswap.max_pool_percent=25
+      - zswap.shrinker_enabled=1
+  
+  # Create the swap file and mount it on boot
+  - type: swapfile
+    source: local
+    size: 8G
+    path: /var/swap/swapfile
 
   # Copy system configurations into the image
   - type: files

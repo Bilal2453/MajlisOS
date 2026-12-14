@@ -120,14 +120,14 @@ sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source
 
 ## To-do
 
-- [x] — ~~Move user-specific configuration into a dynamic service~~.
-  - [x] — ~~Generate `autologin.conf` on first login~~.
-- [ ] — Replace `zram` with `zswap`?
+- [x] — Move user-specific configuration into a dynamic service.
+  - [x] — Generate `autologin.conf` on first login.
+- [x] — Replace `zram` with `zswap`?
 - [ ] — Stremio services (probably in Android).
 
 ## AI Usage
 
-Most of the recipes, scripts or configs were written manually by me. AI has been used extensively though to research the topic and plan for the key features, as well as for debugging. Any files generated fully with AI were tagged as such inside the file itself including the model that was used to generate the file. Currently there's only `sshd-persistent-hostkey.service`.
+Most of the recipes, scripts or configs were written manually by me. AI has been used extensively though to research the topic and plan for the key features, as well as for debugging. Any files generated fully with AI were tagged as such inside the file itself including the model that was used to generate the file. Currently there are only `sshd-persistent-hostkey.service` & `modules/swapfile`.
 
 ## License
 
