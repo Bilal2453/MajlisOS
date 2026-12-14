@@ -71,6 +71,7 @@ modules:
         # Hardware Utilities
         - pciutils
         - usbutils
+        - lm_sensors
 
         # Fonts, Locales & Language Packs
         - default-fonts-core-sans
