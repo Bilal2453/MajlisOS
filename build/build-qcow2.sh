@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-./build/build.sh
+./build/build.sh "$@"
 
 image-builder build \
     --with-metrics \

@@ -15,7 +15,8 @@ if [[ ! -e "$bluebuild" ]]; then
 fi
 
 # run the build
-$bluebuild build recipes/recipe.yml
+recipe="${1:-recipes/recipe.yml}"
+"$bluebuild" build "$recipe"
 
 # ensure a local registry is running on localhost
 podman start local-registry &> /dev/null || podman run -d -p 5000:5000 --name local-registry registry:2 &> /dev/null

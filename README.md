@@ -20,6 +20,10 @@ A set of apps are also pre-baked:
   - Bottles — flatpak (Flathub)
   - Kodi — flatpak (Flathub)
 
+## Recipes
+
+This repository provides two main [BlueBuild](https://blue-build.org/) recipes, the default-public `recipe.yml` you are advise to use if you want to test this on your own and a `personal.yml` which is intended for my personal machine setup. The personal recipe comes with UI & keyboard layout language set to Arabic, default timezone, my public SSH key baked in, and additional fonts.
+
 ## Builds
 
 No release builds are available for now. You have to manually build it if you are interested in testing it.
@@ -36,8 +40,9 @@ I am using [BlueBuild](https://blue-build.org/) recipes to declaratively define 
 ```
 5. Or alternatively execute `sudo ./build/build.sh`, which will also automatically host a local registry for quick testing.
 
-By default, a default `tv` user with the password `tv` is created with Plasma auto-login enabled, `sudo` requires no password.
-A SSH access to root is possible through a baked-in public key in `files/system/usr/share/majlisos/authorized_keys_admin`, if you are running this on your own make sure to replace it with your personal key instead (unless you want me dropping gifts on your machine).
+By default, a default `tv` user with the password `tv` is created with Plasma auto-login enabled, `sudo` requires no password. SSH is enabled but requires a valid public key to be baked in the image (in `files/system/usr/share/majlisos/authorized_keys_admin`), which the default recipe does not do.
+
+Note that if you were to use the personal recipe then that will include my personal public key by default, as such you are advised to fork the repository and replace it with your own key, unless you want me dropping a gift on your system xD.
 
 ### Making an image
 
@@ -119,11 +124,6 @@ sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source
   - [x] — ~~Generate `autologin.conf` on first login~~.
 - [ ] — Replace `zram` with `zswap`?
 - [ ] — Stremio services (probably in Android).
-- [ ] — Don't set default user/password in favor of `plasma-setup`?
-
-## Locales
-
-This image is preconfigured to use Arabic UI and keyboard layout. If you need to change that feel free to fork the image and include your own locale in `/usr/share/factory/home/.config`, this is then copied by tmpfiles.d on boot.
 
 ## AI Usage
 

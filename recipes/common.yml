@@ -1,0 +1,140 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/module-list-v1.json
+
+modules:
+  # Install the base packages as grouped by Fedora
+  - type: dnf
+    repos:
+      nonfree: rpmfusion
+
+    group-install:
+      packages:
+        - core
+        - base-graphical
+        - hardware-support
+        - container-management # Already part of fedora-bootc, listing here for consistency
+        - networkmanager-submodules
+        - multimedia
+      exclude:
+        - PackageKit-gstreamer-plugin # PackageKit is useless for bootc systems
+      install-weak-deps: false
+
+    # Use full FFmpeg for wider codecs support
+    replace:
+    - from-repo: rpmfusion-free
+      packages:
+        - old: ffmpeg-free
+          new: ffmpeg
+      allow-erasing: true
+
+  # Other essential packages
+  - type: dnf
+    install:
+      packages:
+        # KDE Shell & Bigscreen Interface
+        - plasma-login-manager
+        - plasma-bigscreen
+        - plasma-bigscreen-wayland
+        - kde-settings-plasmalogin
+        - kde-gtk-config
+        - kde-connect
+        - kscreen
+        - ffmpegthumbs
+
+        # KDE User Applications & Utilities
+        - dolphin
+        - konsole
+        - plasma-systemmonitor
+
+        # Networking & Bluetooth
+        - plasma-nm
+        - bluedevil
+        - curl
+
+        # Media Stack
+        - intel-media-driver
+        - libva-intel-driver
+        - libva-utils
+        - gstreamer1-plugins-bad-freeworld
+        - phonon-qt6
+        - libcec
+
+        # System & Application Security
+        - flatpak
+        - systemd-oomd-defaults
+        - xdg-desktop-portal
+        - gamemode
+
+        # Hardware Utilities
+        - pciutils
+        - usbutils
+
+        # Fonts, Locales & Language Packs
+        - default-fonts-core-sans
+        - default-fonts-core-mono
+        - google-noto-color-emoji-fonts
+        - langpacks-en
+
+  # Spin specific packages
+  - type: dnf
+    install:
+      packages:
+        # Waydroid / Android TV Setup
+        - waydroid
+        # 3rd Party User Apps
+        - steam
+        - gamescope
+
+  # Set OS id and name
+  - type: os-release
+    properties:
+      ID: majlis_os
+      ID_LIKE: fedora
+      NAME: MajlisOS
+      PRETTY_NAME: MajlisOS 44
+      DEFAULT_HOSTNAME: majlisos
+      HOME_URL: https://github.com/bilal2453/majlisos
+
+  # Run image signing
+  - type: signing
+
+  # Setup the user flatpaks (they're installed after first boot)
+  - type: default-flatpaks
+    configurations:
+      - scope: user
+        notify: false
+        repo:
+          title: Flathub (user)
+      - scope: system
+        notify: false
+        repo:
+          title: Flathub (system)
+        install:
+          - rocks.shy.VacuumTube
+          - io.github.antimicrox.antimicrox
+          - net.lutris.Lutris
+          - com.usebottles.bottles
+          - tv.kodi.Kodi
+
+  - type: kargs
+    kargs:
+      - rhgb
+      - quiet
+
+  # Copy system configurations into the image
+  - type: files
+    files:
+      - source: system
+        destination: /
+
+  # Enable essential services
+  # and disable auto-update by default
+  - type: systemd
+    system:
+      enabled:
+        - plasmalogin
+        - waydroid-init
+        - sshd
+        - sshd-persistent-hostkey
+      disabled:
+        - bootc-fetch-apply-updates.timer

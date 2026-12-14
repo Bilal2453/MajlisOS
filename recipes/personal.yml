@@ -1,0 +1,48 @@
+---
+# yaml-language-server: $schema=https://schema.blue-build.org/recipe-v1.json
+name: MajlisOS
+description: A personal Fedora-based HTPC setup.
+
+base-image: quay.io/fedora/fedora-bootc
+image-version: 44
+
+modules:
+  - from-file: common.yml
+
+  - type: dnf
+    install:
+      packages:
+        - langpacks-ar
+
+  # Essential Arabic fonts I need
+  - type: fonts
+    fonts:
+      google-fonts:
+        - Noto Kufi Arabic
+        - Noto Sans Arabic
+        - Noto Naskh Arabic
+        - IBM Plex Sans Arabic
+        - Amiri
+
+  # Default the timezone
+  # Keep lang English for console/logs
+  - type: locale
+    source: local
+    timezone: Asia/Riyadh
+    locale:
+      lang: en_US.UTF-8
+
+  # Copy personalized configuration files into the image
+  - type: files
+    files:
+      - source: personal
+        destination: /
+
+  - type: script
+    snippets:
+      # set the proper permissions on sudoers configs
+      - chmod 0440 /etc/sudoers.d/*
+      # set a default password to the tv account
+      - systemd-sysusers && echo "tv:tv" | chpasswd
+      # finally run the linter
+      - bootc container lint --fatal-warnings
