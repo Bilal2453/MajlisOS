@@ -158,3 +158,6 @@ modules:
         - avahi-daemon
       disabled:
         - bootc-fetch-apply-updates.timer
+    user:
+      enabled:
+        - stremio.service

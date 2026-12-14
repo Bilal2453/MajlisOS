@@ -1,0 +1,11 @@
+[Unit]
+Description=Stremio Background Service
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/flatpak run com.stremio.Service
+Restart=on-failure
+RestartSec=60
+
+[Install]
+WantedBy=default.target
