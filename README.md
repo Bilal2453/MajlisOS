@@ -28,21 +28,22 @@ I am using [BlueBuild](https://blue-build.org/) recipes to declaratively define 
 
 1. Install Bluebuild CLI tool (or the OCI image, see [docs](https://github.com/blue-build/cli#installation))
 2. Clone the project: `git clone https://github.com/bilal2453/majlisos`.
-3. (Optional) Download the [Waydroid Android TV](https://github.com/WayDroid-ATV/waydroid-androidtv-builds/releases/latest) images and add them to `files/system/usr/share/waydroid-extra/images`, Waydroid will initialize with this directory nonetheless.
+3. (Optional) Download the [Waydroid Android TV](https://github.com/WayDroid-ATV/waydroid-androidtv-builds/releases/latest) images and add them to `files/system/usr/share/waydroid-extra/images`. Waydroid will be automatically initialized when the images are detected.
 4. Start build process inside the tree:
 ```bash
   # if you are using Podman/Docker, simply use the same arguments after the run command
   bluebuild build recipes/recipe.yml
 ```
-5. Or alternatively, make sure bluebuild is in `/root/.local/bin/` and execute `sudo ./build/build.sh`, which will also automatically host a local registry for quick testing.
+5. Or alternatively execute `sudo ./build/build.sh`, which will also automatically host a local registry for quick testing.
 
-By default, the blueprint will generate a default `tv` user with the password `tv` with auto login enabled.
+By default, a default `tv` user with the password `tv` is created with Plasma auto-login enabled, `sudo` requires no password.
+A SSH access to root is possible through a baked-in public key in `files/system/usr/share/majlisos/authorized_keys_admin`, if you are running this on your own make sure to replace it with your personal key instead (unless you want me dropping gifts on your machine).
 
 ### Making an image
 
 After the build has been completed there are multiple ways to run it, you can create a qcow2 image for testing it in a virtual machine, or use the `bootc install` command to install it into a disk. Additionally you may also create a raw image and flash it directly onto a disk or create an Anaconda installer, from my experience those two options don't tend to work well, but your milage may vary.
 
-The following section is going to use `ext4` for simplicity, you may as well use `btrfs` but if you do so you might want to make sure the Waydroid data directory has the attribute `chattr +C` before you initialize Waydroid. This ensures that Copy on Write is turned off for Waydroid to prevent small writes from clogging your disk up.
+The following instructions will use `ext4` for simplicity, but you may as well use `btrfs` and the image will initialize the Waydroid directory automatically with `chattr +C` to stop Copy on Write features.
 
 #### qcow2
 
@@ -59,7 +60,7 @@ $ sudo image-builder build \
 qcow2
 ```
 
-After this is done, `bootc-majlis_os-44-qcow2-x86_64.qcow2` should be in `builder/output` ready to be used by qemu/virt manager/etc.
+After this is done, `bootc-majlis_os-44-qcow2-x86_64.qcow2` should be in `./build/output` ready to be used by qemu/virt manager/etc.
 
 For example, this qemu command uses native virtualization with 4GiB of memory and graphics acceleration booting with a UEFI, the host network interface is available as `10.0.2.2`:
 ```bash
@@ -108,26 +109,25 @@ sudo podman push --tls-verify=false localhost:5000/majlisos:latest_linux_amd64
 
 3. Start the installation, this will wipe the disk (you can pick btrfs if you need):
 ```bash
-sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source-imgref docker://localhost:5000/majlisos:latest /dev/sdX
+sudo bootc install to-disk --wipe --composefs-backend --filesystem ext4 --source-imgref docker://localhost:5000/majlisos:latest_linux_amd64 /dev/sdX
 ```
 (make sure you use `sudo` with all of the podman/bootc commands, this ensures it's reading from the same containers storage)
 
 ## To-do
 
-- [x] — ~~Move user-specific configuration into a dynamic service~~. (used systemd userdb)
+- [x] — ~~Move user-specific configuration into a dynamic service~~.
   - [x] — ~~Generate `autologin.conf` on first login~~.
 - [ ] — Replace `zram` with `zswap`?
 - [ ] — Stremio services (probably in Android).
-- [ ] — Replace setup-users.sh with a bluebuild module
 - [ ] — Don't set default user/password in favor of `plasma-setup`?
 
 ## Locales
 
-This image is preconfigured to use Arabic UI and keyboard layout, tailoring it to my needs. If you need to change that feel free to fork the image and include your own locale in `/usr/lib/factory/home/.config`, this is then mounted by tmpfiles.d on boot.
+This image is preconfigured to use Arabic UI and keyboard layout. If you need to change that feel free to fork the image and include your own locale in `/usr/share/factory/home/.config`, this is then copied by tmpfiles.d on boot.
 
 ## AI Usage
 
-**No** AI has been involved in writing the actual recipes, scripts or config, but it has been used extensively to research the topic and plan for the key features, as well as for debugging.
+Most of the recipes, scripts or configs were written manually by me. AI has been used extensively though to research the topic and plan for the key features, as well as for debugging. Any files generated fully with AI were tagged as such inside the file itself including the model that was used to generate the file. Currently there's only `sshd-persistent-hostkey.service`.
 
 ## License
 
