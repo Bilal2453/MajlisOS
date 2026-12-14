@@ -80,6 +80,7 @@ modules:
         - libva-utils
         - gstreamer1-plugins-bad-freeworld
         - phonon-qt6
+        - libcec
 
         # System & Application Security
         - flatpak
