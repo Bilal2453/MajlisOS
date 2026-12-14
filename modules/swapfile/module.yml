@@ -1,0 +1,8 @@
+name: swapfile
+shortdesc: Create and enable a persistent swapfile on first boot
+example: |
+  modules:
+    - type: swapfile
+      source: local
+      size: 8G
+      path: /var/swap/swapfile
