@@ -53,6 +53,7 @@ modules:
         - curl
         - avahi
         - nss-mdns
+        - tailscale
 
         # Media Stack
         - intel-media-driver
@@ -156,6 +157,7 @@ modules:
         - sshd
         - sshd-persistent-hostkey
         - avahi-daemon
+        - tailscaled
       disabled:
         - bootc-fetch-apply-updates.timer
     user:

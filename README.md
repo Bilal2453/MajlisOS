@@ -13,6 +13,7 @@ Proprietary codecs are pre-installed, as well as a wide variety of firmwares, bu
 ### Included Applications
 
 A set of apps are also pre-baked:
+  - Tailscale — native
   - Steam — native (Big picture mode)
   - AntiMicrox — flatpak (Flathub)
   - Lutris — flatpak (Flathub)
