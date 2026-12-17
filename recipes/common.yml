@@ -95,8 +95,9 @@ modules:
     properties:
       ID: majlis_os
       ID_LIKE: fedora
+      IMAGE_ID: majlis_os
       NAME: MajlisOS
-      PRETTY_NAME: MajlisOS 44
+      PRETTY_NAME: MajlisOS 45
       DEFAULT_HOSTNAME: majlisos
       HOME_URL: https://github.com/bilal2453/majlisos
 
