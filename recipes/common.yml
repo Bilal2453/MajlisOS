@@ -160,6 +160,8 @@ modules:
         - tailscaled
       disabled:
         - bootc-fetch-apply-updates.timer
+      masked:
+        - sshd-keygen.target
     user:
       enabled:
         - stremio.service

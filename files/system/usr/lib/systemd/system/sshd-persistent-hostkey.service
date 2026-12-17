@@ -1,4 +1,6 @@
 # Generated with Gemini Neon 4
+# This replaces the default sshd-keygen Fedora service which auto-generates sshd keys on boot to /etc,
+# since /etc is transient the key is forgotten on the next boot, this solves that by storing it in /var instead.
 
 [Unit]
 Description=Generate persistent SSH ed25519 host key in /var/lib/ssh
@@ -10,11 +12,9 @@ Before=sshd.service sshd.socket
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-UMask=0077
 ExecStartPre=/usr/bin/mkdir -p -m 0700 /var/lib/ssh
-ExecStart=/usr/bin/ssh-keygen -q -t ed25519 -N "" -f /var/lib/ssh/ssh_host_ed25519_key
-ExecStartPost=/usr/bin/chmod 0644 /var/lib/ssh/ssh_host_ed25519_key.pub
-ExecStartPost=-/usr/bin/chcon -t sshd_key_t /var/lib/ssh/ssh_host_ed25519_key /var/lib/ssh/ssh_host_ed25519_key.pub
+ExecStart=/usr/libexec/openssh/sshd-keygen ed25519
+ExecStartPost=/usr/bin/mv /etc/ssh/ssh_host_ed25519_key /etc/ssh/ssh_host_ed25519_key.pub /var/lib/ssh/
 
 [Install]
 WantedBy=multi-user.target
