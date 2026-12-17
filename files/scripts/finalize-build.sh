@@ -7,5 +7,11 @@ chmod 0440 /etc/sudoers.d/*
 # set a default password to the tv account
 systemd-sysusers && echo "tv:tv" | chpasswd
 
+# stamp build-time IMAGE_VERSION into os-release
+source /usr/lib/os-release
+IMAGE_VERSION="${VERSION_ID}.$(date -u +%Y%m%d.%H%M)"
+sed -i '/^IMAGE_VERSION=/d' /usr/lib/os-release
+echo "IMAGE_VERSION=${IMAGE_VERSION}" >> /usr/lib/os-release
+
 # finally run the linter
 bootc container lint
