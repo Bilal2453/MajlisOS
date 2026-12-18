@@ -47,3 +47,13 @@ icon=org.jellyfin.JellyfinDesktop
 name=جيلِفِن
 startupNotify=false
 storageId=org.jellyfin.JellyfinDesktop.desktop
+
+[Favs][5]
+categories=AudioVideo,Video,Player,TV
+comment=شاهد المسلسلات والأفلام والبث المباشر على شاهد
+desktopPath=/usr/share/applications/shahid.desktop
+entryPath=/usr/bin/majlisos-shahid
+icon=video-television
+name=شاهد
+startupNotify=false
+storageId=shahid.desktop

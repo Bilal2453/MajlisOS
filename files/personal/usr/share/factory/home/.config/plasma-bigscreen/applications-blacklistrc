@@ -4,5 +4,6 @@
 # Fedora Accounts (kaccounts-fedora)
 # Stremio services (auto-started no need for entry)
 # Konsole
+# Firefox (kiosk backend for Shahid)
 [Applications]
-blacklist=waydroid.com.android.calculator2,waydroid.com.android.camera2,waydroid.com.android.contacts,waydroid.com.android.deskclock,waydroid.com.android.documentsui,waydroid.com.android.gallery3d,waydroid.com.android.inputmethod.latin,waydroid.com.android.settings,waydroid.org.lineageos.eleven,waydroid.org.lineageos.etar,waydroid.org.lineageos.jelly,waydroid.org.lineageos.recorder,org.kde.drkonqi.coredump.gui,org.kde.kdeconnect.app,org.kde.kdeconnect.sms,systemsettings,plasma-bigscreen-swap-session,org.kde.dolphin,org.kde.plasma.bigscreen.uvcviewer,org.kde.kaccounts-fedora-settings,com.stremio.Service,org.kde.konsole
+blacklist=waydroid.com.android.calculator2,waydroid.com.android.camera2,waydroid.com.android.contacts,waydroid.com.android.deskclock,waydroid.com.android.documentsui,waydroid.com.android.gallery3d,waydroid.com.android.inputmethod.latin,waydroid.com.android.settings,waydroid.org.lineageos.eleven,waydroid.org.lineageos.etar,waydroid.org.lineageos.jelly,waydroid.org.lineageos.recorder,org.kde.drkonqi.coredump.gui,org.kde.kdeconnect.app,org.kde.kdeconnect.sms,systemsettings,plasma-bigscreen-swap-session,org.kde.dolphin,org.kde.plasma.bigscreen.uvcviewer,org.kde.kaccounts-fedora-settings,com.stremio.Service,org.kde.konsole,org.mozilla.firefox

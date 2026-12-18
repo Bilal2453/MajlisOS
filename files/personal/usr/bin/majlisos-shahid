@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Generated with Gemini Neon 4
+set -euo pipefail
+
+profile_dir="${HOME}/.var/app/org.mozilla.firefox/config/shahid-profile"
+mkdir -p "${profile_dir}"
+
+exec flatpak run org.mozilla.firefox \
+  --kiosk \
+  --no-remote \
+  --class shahid \
+  --profile "${profile_dir}" \
+  https://shahid.mbc.net

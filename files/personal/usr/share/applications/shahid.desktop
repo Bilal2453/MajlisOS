@@ -1,0 +1,12 @@
+# Generated with Gemini Neon 4
+[Desktop Entry]
+Name=Shahid
+Name[ar]=شاهد
+Comment=Watch Arabic series, movies, and live TV on Shahid
+Comment[ar]=شاهد المسلسلات والأفلام والبث المباشر على شاهد
+Exec=/usr/bin/majlisos-shahid
+Icon=video-television
+Terminal=false
+Type=Application
+Categories=AudioVideo;Video;Player;TV;
+StartupWMClass=shahid

@@ -32,6 +32,14 @@ modules:
     locale:
       lang: en_US.UTF-8
 
+  # Personal-only Flatpaks (appended to common.yml's default-flatpaks)
+  - type: default-flatpaks
+    configurations:
+      - scope: system
+        notify: false
+        install:
+          - org.mozilla.firefox
+
   # Copy personalized configuration files into the image
   - type: files
     files:
