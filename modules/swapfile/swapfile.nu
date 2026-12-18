@@ -53,10 +53,12 @@ def write_systemd_units [swap_file_path: string, swap_unit: string]: nothing -> 
 
   let init_unit_content = $"[Unit]
 Description=Initialize persistent swapfile at ($swap_file_path)
+DefaultDependencies=no
 ConditionPathExists=!($swap_file_path)
 
 After=local-fs.target
-Before=($swap_unit) swap.target
+Before=($swap_unit) swap.target shutdown.target
+Conflicts=shutdown.target
 
 [Service]
 Type=oneshot
