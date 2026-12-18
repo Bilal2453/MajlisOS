@@ -1,0 +1,16 @@
+{
+  "policies": {
+    "WebsiteFilter": {
+      "Block": [
+        "<all_urls>"
+      ],
+      "Exceptions": [
+        "*://shahid.net/*",
+        "*://*.shahid.net/*",
+        "*://shahid.mbc.net/*",
+        "*://*.shahid.mbc.net/*",
+        "*://*.mbc.net/*"
+      ]
+    }
+  }
+}
