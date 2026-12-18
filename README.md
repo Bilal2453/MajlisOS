@@ -13,17 +13,19 @@ Proprietary codecs are pre-installed, as well as a wide variety of firmwares, bu
 ### Included Applications
 
 A set of apps are also pre-baked:
-  - Tailscale — native
-  - Steam — native (Big picture mode)
-  - AntiMicrox — flatpak (Flathub)
-  - Lutris — flatpak (Flathub)
-  - Bottles — flatpak (Flathub)
-  - ProtonUp-Qt — flatpak (Flathub)
-  - Moonlight — flatpak (Flathub)
-  - Kodi — flatpak flatpak (Flathub)
-  - VacuumTube — flatpak (Flathub)
-  - Stremio Services — flatpak (Flathub)
-  - Jellyfin Desktop — flatpak (Flathub)
+| Name | Source | Category | Description |
+| --- | --- | --- | --- |
+| [Tailscale](https://tailscale.com/) | Native | Networking | Mesh-network for remotely administrating the system through SSH. |
+| [Steam](https://store.steampowered.com/) | Native | Gaming | Game store for PCs. Preconfigured to run in Big Picture Mode. |
+| [AntiMicrox](https://flathub.org/en-GB/apps/io.github.antimicrox.antimicrox) | Flatpak (Flathub) | Gaming | Adds gamepad controller mapping. |
+| [Lutris](https://flathub.org/en-GB/apps/net.lutris.Lutris) | Flatpak (Flathub) | Gaming | Game launcher and manager for Wine and other runtime games. |
+| [Bottles](https://flathub.org/en-GB/apps/com.usebottles.bottles) | Flatpak (Flathub) | Gaming | Game launcher and manager for Wine games. |
+| [ProtonUp-Qt](https://flathub.org/en-GB/apps/net.davidotek.pupgui2) | Flatpak (Flathub) | Gaming | A manager for installing other Proton versions to Steam. |
+| [Moonlight](https://flathub.org/en-GB/apps/com.moonlight_stream.Moonlight) | Flatpak (Flathub) | Gaming | A streaming client for the Sunshine server. |
+| [Kodi](https://flathub.org/en-GB/apps/tv.kodi.Kodi) | Flatpak (Flathub) | Media | A general TV media app with a huge list of features. |
+| [VacuumTube](https://flathub.org/en/apps/rocks.shy.VacuumTube) | Flatpak (Flathub) | Media | YouTube TV client, without ads. |
+| [Stremio Services](https://flathub.org/en-GB/apps/com.stremio.Service) | Flatpak (Flathub) | Media | A web streaming service for various platforms. This is the backend server only. |
+| [Jellyfin Desktop](https://flathub.org/en/apps/org.jellyfin.JellyfinDesktop) | Flatpak (Flathub) | Media | Jellyfin media client configured in TV mode. |
 
 ## Recipes
 
