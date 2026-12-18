@@ -11,7 +11,7 @@ systemd-sysusers && echo "tv:tv" | chpasswd
 source /usr/lib/os-release
 IMAGE_VERSION="${VERSION_ID}.$(date -u +%Y%m%d.%H%M)"
 sed -i '/^IMAGE_VERSION=/d' /usr/lib/os-release
-echo "IMAGE_VERSION=${IMAGE_VERSION}" >> /usr/lib/os-release
+printf '\nIMAGE_VERSION="%s"\n' "${IMAGE_VERSION}" >> /usr/lib/os-release
 
 # finally run the linter
 bootc container lint
