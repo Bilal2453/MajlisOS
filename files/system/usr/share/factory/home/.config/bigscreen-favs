@@ -1,0 +1,49 @@
+[Favs][0]
+categories=AudioVideo
+comment=Watch and explore videos on YouTube
+desktopPath=/var/lib/flatpak/exports/share/applications/rocks.shy.VacuumTube.desktop
+entryPath=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=startvacuumtube --file-forwarding rocks.shy.VacuumTube @@u %U @@
+icon=rocks.shy.VacuumTube
+name=VacuumTube
+startupNotify=false
+storageId=rocks.shy.VacuumTube.desktop
+
+[Favs][1]
+categories=Network,FileTransfer,Game
+comment=Application for managing and playing games on Steam
+desktopPath=/usr/share/applications/steam.desktop
+entryPath=/usr/bin/steam steam://open/bigpicture
+icon=steam
+name=Steam
+startupNotify=false
+storageId=steam.desktop
+
+[Favs][2]
+categories=AudioVideo,Video,Player,TV
+comment=Manage and view your media
+desktopPath=/var/lib/flatpak/exports/share/applications/tv.kodi.Kodi.desktop
+entryPath=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=kodi tv.kodi.Kodi
+icon=tv.kodi.Kodi
+name=Kodi
+startupNotify=false
+storageId=tv.kodi.Kodi.desktop
+
+[Favs][3]
+categories=X-WayDroid-App,Utility
+comment=Run Android apps in a containerized environment.
+desktopPath=/usr/share/applications/Waydroid.desktop
+entryPath=waydroid
+icon=waydroid
+name=Waydroid
+startupNotify=false
+storageId=Waydroid.desktop
+
+[Favs][4]
+categories=AudioVideo,Video,Player,TV
+comment=Jellyfin desktop client
+desktopPath=/var/lib/flatpak/exports/share/applications/org.jellyfin.JellyfinDesktop.desktop
+entryPath=/usr/bin/flatpak run --branch=stable --arch=x86_64 --command=jellyfin-desktop org.jellyfin.JellyfinDesktop
+icon=org.jellyfin.JellyfinDesktop
+name=Jellyfin Desktop
+startupNotify=false
+storageId=org.jellyfin.JellyfinDesktop.desktop
