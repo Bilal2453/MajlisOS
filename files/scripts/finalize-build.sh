@@ -13,5 +13,8 @@ IMAGE_VERSION="${VERSION_ID}.$(date -u +%Y%m%d.%H%M)"
 sed -i '/^IMAGE_VERSION=/d' /usr/lib/os-release
 printf '\nIMAGE_VERSION="%s"\n' "${IMAGE_VERSION}" >> /usr/lib/os-release
 
+# revert build-time dnf keepcache setting
+sed -i '/^keepcache=True$/d' /etc/dnf/dnf.conf
+
 # finally run the linter
 bootc container lint
