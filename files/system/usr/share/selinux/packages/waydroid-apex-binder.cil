@@ -1,0 +1,6 @@
+; Generated with Gemini Neon 4
+; Allow Android 16 loop-mounted APEX daemons (spc_t) such as artd, media.swcodec,
+; authgraph, secretkeeper, and statsd to communicate over binder with Waydroid's
+; servicemanager (container_runtime_t).
+(allow spc_t container_runtime_t (binder (call transfer impersonate)))
+(allow container_runtime_t spc_t (binder (call transfer impersonate)))

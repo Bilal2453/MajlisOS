@@ -16,6 +16,9 @@ printf '\nIMAGE_VERSION="%s"\n' "${IMAGE_VERSION}" >> /usr/lib/os-release
 # update CA trust store (picks up any custom anchors in /usr/share/pki/ca-trust-source/anchors)
 update-ca-trust
 
+# install custom SELinux policy for Waydroid Android 16 APEX binder IPC
+semodule -i /usr/share/selinux/packages/waydroid-apex-binder.cil
+
 # revert build-time dnf keepcache setting
 sed -i '/^keepcache=True$/d' /etc/dnf/dnf.conf
 
