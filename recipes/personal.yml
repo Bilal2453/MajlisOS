@@ -38,6 +38,11 @@ modules:
       - source: personal
         destination: /
 
+  - type: os-release
+    properties:
+      VARIANT: Personal
+      VARIANT_ID: personal
+
   - type: script
     scripts:
       - finalize-build.sh

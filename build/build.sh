@@ -16,11 +16,21 @@ fi
 
 # run the build
 recipe="${1:-recipes/recipe.yml}"
+recipe_name=$(basename "$recipe" .yml)
+if [[ "$recipe_name" == "recipe" ]]; then
+    tag="latest"
+else
+    tag="$recipe_name"
+fi
+
 "$bluebuild" build "$recipe"
 
 # ensure a local registry is running on localhost
 podman start local-registry &> /dev/null || podman run -d -p 5000:5000 --name local-registry registry:2 &> /dev/null
 
 # tag and push the built image to the local registry
-podman tag localhost/majlisos:latest localhost:5000/majlisos:latest
-podman push --tls-verify=false localhost:5000/majlisos:latest
+if [[ "$tag" != "latest" ]]; then
+    podman tag localhost/majlisos:latest "localhost/majlisos:${tag}"
+fi
+podman tag "localhost/majlisos:${tag}" "localhost:5000/majlisos:${tag}"
+podman push --tls-verify=false "localhost:5000/majlisos:${tag}"
