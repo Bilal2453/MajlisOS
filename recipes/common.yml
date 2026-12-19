@@ -78,6 +78,7 @@ modules:
         - pciutils
         - usbutils
         - lm_sensors
+        - just
 
         # Fonts, Locales & Language Packs
         - default-fonts-core-sans
@@ -152,6 +153,11 @@ modules:
     files:
       - source: system
         destination: /
+
+  # Install system-wide justfiles (accessible via blujust)
+  - type: justfiles
+    include:
+      - system
 
   # Enable essential services
   # and disable auto-update by default
